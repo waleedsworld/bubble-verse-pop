@@ -96,24 +96,21 @@
 }
 
 @layer components {
+  /* Colors are driven by the active theme via CSS custom properties set on
+     the app root (see src/lib/themes.ts). Falls back to the ocean palette. */
   .bubble-gradient {
-    background: linear-gradient(145deg, 
-      rgba(147, 197, 253, 0.8) 0%,
-      rgba(59, 130, 246, 0.6) 30%,
-      rgba(37, 99, 235, 0.4) 70%,
-      rgba(29, 78, 216, 0.3) 100%
+    background: linear-gradient(145deg,
+      var(--bubble-c1, rgba(147, 197, 253, 0.8)) 0%,
+      var(--bubble-c2, rgba(59, 130, 246, 0.6)) 30%,
+      var(--bubble-c3, rgba(37, 99, 235, 0.4)) 70%,
+      var(--bubble-c4, rgba(29, 78, 216, 0.3)) 100%
     );
     border: 1px solid rgba(255, 255, 255, 0.3);
     backdrop-filter: blur(4px);
   }
-  
+
   .bubble-gradient:hover {
-    background: linear-gradient(145deg, 
-      rgba(147, 197, 253, 0.9) 0%,
-      rgba(59, 130, 246, 0.7) 30%,
-      rgba(37, 99, 235, 0.5) 70%,
-      rgba(29, 78, 216, 0.4) 100%
-    );
+    filter: brightness(1.08);
     transform: scale(1.05);
   }
 }
